@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: baozi-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: baozistore
+      MYSQL_USER: baozi_user
+      MYSQL_PASSWORD: baozi_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - baozi-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: baozi-app
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - baozi-network
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/baozistore?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: baozi_user
+      SPRING_DATASOURCE_PASSWORD: baozi_password
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  baozi-network:
+    driver: bridge
