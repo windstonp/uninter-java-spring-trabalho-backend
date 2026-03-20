@@ -152,12 +152,3 @@ Os dados do MySQL são armazenados em um volume Docker chamado `mysql_data`. Iss
 - Os dados não são perdidos quando você para os containers
 - Para limpar completamente os dados, use: `docker-compose down -v`
 
-## Documentação Adicional
-
-- [Guia de Testes no Postman](POSTMAN_GUIDE.md)
-- [Especificação da API](ESPECIFICACAO_API.md)
-- [Diagrama de Caso de Uso](DIAGRAMA_CASO_USO.md)
-
-## Autor
-
-Desenvolvido como trabalho da disciplina de Desenvolvimento Web Back-End - UNINTER
